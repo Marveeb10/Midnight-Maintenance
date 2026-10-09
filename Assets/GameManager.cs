@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     private int cleaned = 0;
     private int total = 4;
     private bool gameFinished = false;
+    private bool warningPlayed = false;
 
     void Awake()
     {
@@ -54,6 +55,13 @@ public class GameManager : MonoBehaviour
 
             int seconds = Mathf.CeilToInt(timeRemaining);
             timerText.text = "Time: " + seconds;
+
+            // Play one warning sound during the last 10 seconds.
+            if (seconds <= 10 && seconds > 0 && !warningPlayed)
+            {
+                AudioManager.instance.PlayWarningSound();
+                warningPlayed = true;
+            }
         }
         else
         {

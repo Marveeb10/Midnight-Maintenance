@@ -42,6 +42,11 @@ public class AudioManager : MonoBehaviour
         PlayTone(550f, 0.3f);
     }
 
+    public void PlayWarningSound()
+    {
+        PlayTone(1000f, 0.12f);
+    }
+
     // Creates a simple sound tone at runtime.
     private void PlayTone(float frequency, float duration)
     {

@@ -14,7 +14,7 @@ The Ghost can also possess the lamp by pressing F. The lamp distracts the invest
 
 After all four ectoplasm stains are cleaned, the exit door unlocks. The player must reach the golden exit door to win. When the Ghost reaches the exit, it disappears and the message “Employee of the Month!” appears.
 
-I added a HUD that shows the title, cleaning progress, timer, and controls. I also added sounds for cleaning, getting caught, possessing the lamp, winning, hiding, leaving a hiding spot, and a warning beep during the last 10 seconds.
+I added a HUD that shows the title, cleaning progress, timer, and controls. I also added realistic sound effects for the game. The cleaning sound uses a broom-sweeping sound. Hiding uses a closet creak when entering and a door-latch sound when leaving. Possessing the lamp uses a light-switch sound. I also added a warning alarm during the last 10 seconds, an alert sound for the investigators, a scary sound when the Ghost is caught, and a victory chime when the player wins. I did not add background music so the gameplay sounds are easier to hear.
 
 I improved the art by adding a ghost janitor, two different investigators, glowing ectoplasm, a golden exit door, two different hiding spots, and a haunted lamp. I also added dark wood floors and stone walls to make the room look like a haunted mansion.
 

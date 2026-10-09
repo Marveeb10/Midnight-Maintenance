@@ -1,0 +1,21 @@
+Midnight Maintenance
+
+Changes From My Original One-Pager
+
+My original plan was to make three connected rooms. I changed it to one room so I could focus on making the main gameplay work correctly.
+
+The player controls a ghost janitor using WASD or the arrow keys. The goal is to clean four ectoplasm stains before the timer reaches zero. The player moves close to an ectoplasm stain and holds E to clean it.
+
+The game has a 60-second timer. If the Ghost is caught or the timer reaches zero, the player can press R to restart the game.
+
+There are two investigators who move around the room. If the Ghost gets too close, the investigators catch it. The Ghost can hide in two different hiding spots by pressing Space. The Ghost can also possess the lamp by pressing F. The lamp distracts the investigators and makes them move toward it for a short time.
+
+After all four ectoplasm stains are cleaned, the exit door unlocks. The player must reach the golden exit door to win. The winning message says “Employee of the Month!”
+
+I added a HUD that shows the game title, cleaning progress, timer, and controls. I also added sounds for cleaning, getting caught, possessing the lamp, winning, and a warning beep during the last 10 seconds.
+
+I improved the art by adding a ghost janitor, two different investigators, glowing ectoplasm, a golden exit door, two different hiding spots, and a haunted lamp. I also added dark wood floors and stone walls to make the room look like a haunted mansion.
+
+Some parts of my original plan were simplified. I did not make three rooms, animated characters, or advanced vision cones. Instead, I used one room, simple patrol movement, and detection areas. I also used fixed ectoplasm locations instead of random locations so the level would be easier to test.
+
+The final game still includes the main ideas from my original plan: cleaning, hiding, possessing objects, avoiding investigators, using a timer, and escaping through the exit.

@@ -47,6 +47,16 @@ public class AudioManager : MonoBehaviour
         PlayTone(1000f, 0.12f);
     }
 
+    public void PlayHideEnterSound()
+    {
+        PlayTone(280f, 0.25f);
+    }
+
+    public void PlayHideExitSound()
+    {
+        PlayTone(520f, 0.18f);
+    }
+
     // Creates a simple sound tone at runtime.
     private void PlayTone(float frequency, float duration)
     {

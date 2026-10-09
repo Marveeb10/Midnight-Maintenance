@@ -29,7 +29,6 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        // Set the starting HUD text.
         progressText.text = "Cleaned: 0 / 4";
         timerText.text = "Time: 60";
     }
@@ -65,7 +64,6 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            // The player ran out of time.
             timeRemaining = 0;
             timerText.text = "Time: 0";
             progressText.text = "Time's Up! Press R to Restart";
@@ -101,7 +99,6 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        // Play the caught sound and stop the game.
         AudioManager.instance.PlayCaughtSound();
         progressText.text = "Caught! Press R to Restart";
         gameFinished = true;
@@ -113,6 +110,14 @@ public class GameManager : MonoBehaviour
         if (DoorUnlocked)
         {
             AudioManager.instance.PlayWinSound();
+
+            GameObject ghost = GameObject.Find("Ghost");
+
+            if (ghost != null)
+            {
+                ghost.SetActive(false);
+            }
+
             progressText.text = "Employee of the Month! You Win!";
             gameFinished = true;
         }

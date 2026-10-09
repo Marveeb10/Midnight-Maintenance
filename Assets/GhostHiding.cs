@@ -21,6 +21,18 @@ public class GhostHiding : MonoBehaviour
         {
             IsHidden = !IsHidden;
             ghostRenderer.enabled = !IsHidden;
+
+            if (AudioManager.instance != null)
+            {
+                if (IsHidden)
+                {
+                    AudioManager.instance.PlayHideEnterSound();
+                }
+                else
+                {
+                    AudioManager.instance.PlayHideExitSound();
+                }
+            }
         }
     }
 
@@ -39,6 +51,12 @@ public class GhostHiding : MonoBehaviour
         if (other.gameObject.name.StartsWith("Closet"))
         {
             nearCloset = false;
+
+            if (IsHidden && AudioManager.instance != null)
+            {
+                AudioManager.instance.PlayHideExitSound();
+            }
+
             IsHidden = false;
             ghostRenderer.enabled = true;
         }

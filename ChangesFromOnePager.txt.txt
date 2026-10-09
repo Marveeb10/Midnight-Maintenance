@@ -1,0 +1,16 @@
+Midnight Maintenance
+Changes From My Original One-Pager
+
+For my final version of Midnight Maintenance, I focused on making one complete and playable mansion room instead of creating three connected rooms. I made this change so I could spend more time testing and polishing the main gameplay mechanics.
+
+The player controls a ghost using the WASD keys or the arrow keys. The objective is to clean four ectoplasm stains before the timer reaches zero. The player must hold the E key near an ectoplasm stain for a few seconds to clean it.
+
+The game includes a 60-second timer, a restart option using the R key, two investigators that patrol the room, and detection areas that can catch the Ghost when it gets too close. The Ghost can hide inside two closets by pressing the Spacebar. The Ghost can also possess a lamp by pressing F. When the lamp is possessed, it temporarily distracts both investigators and causes them to move toward it.
+
+After all four ectoplasm stains are cleaned, the exit door becomes available. The player must reach the gold exit door to win the game and receive the message “Employee of the Month!” If the Ghost is caught or the timer reaches zero, the player can press R to restart the room.
+
+I also added a HUD that displays the game title, cleaning progress, timer, and controls. I added sound effects for cleaning ectoplasm, being caught, possessing the lamp, and winning. The sounds are generated in the game instead of using background music.
+
+There are several differences from my original one-pager. The original plan included three rooms, animated characters, detailed furniture, flashlights, vision cones, and more complicated wall detection. My final version uses one room, simple colored shapes, patrol movement, and circular detection ranges. I also focused on one possessable lamp instead of making several different objects work differently.
+
+The ectoplasm stains are placed in fixed positions instead of appearing randomly. I made these changes to keep the project manageable while still including the main stealth, cleaning, hiding, possession, timer, sound, and escape mechanics from my original idea.

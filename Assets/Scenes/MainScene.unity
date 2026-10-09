@@ -806,6 +806,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be49545594a2ed745b4f28915c5df637, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  cleanSound: {fileID: 8300000, guid: 76944d1ed250d5942b1d88e4029c4b79, type: 3}
+  caughtSound: {fileID: 8300000, guid: 363ba58169c51f64e8f019db33522000, type: 3}
+  winSound: {fileID: 8300000, guid: 8f952606b76a7a349a28955b04cd8f0e, type: 3}
+  possessSound: {fileID: 8300000, guid: 757c32363e2fe514497f757cd0e44a52, type: 3}
+  warningSound: {fileID: 8300000, guid: 37457c4153a455845ac24d6aa3901397, type: 3}
+  hideEnterSound: {fileID: 8300000, guid: 1fd927cf06e6ed94295a7c7d41a9140a, type: 3}
+  hideExitSound: {fileID: 8300000, guid: 779169200d525a6418efd5dd4b47aec4, type: 3}
+  investigatorAlertSound: {fileID: 8300000, guid: 9b002b46d3988514abbc4e2c350239df, type: 3}
 --- !u!4 &601580095
 Transform:
   m_ObjectHideFlags: 0

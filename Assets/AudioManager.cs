@@ -4,11 +4,20 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
 
+    [Header("Game Sounds")]
+    public AudioClip cleanSound;
+    public AudioClip caughtSound;
+    public AudioClip winSound;
+    public AudioClip possessSound;
+    public AudioClip warningSound;
+    public AudioClip hideEnterSound;
+    public AudioClip hideExitSound;
+    public AudioClip investigatorAlertSound;
+
     private AudioSource audioSource;
 
     void Awake()
     {
-        // Create or find the AudioSource used for game sounds.
         instance = this;
 
         audioSource = GetComponent<AudioSource>();
@@ -19,45 +28,62 @@ public class AudioManager : MonoBehaviour
         }
 
         audioSource.playOnAwake = false;
-        audioSource.volume = 0.8f;
+        audioSource.volume = 1.3f;
     }
 
     public void PlayCleanSound()
     {
-        PlayTone(700f, 0.15f);
+        PlayClip(cleanSound, 700f, 0.15f);
     }
 
     public void PlayCaughtSound()
     {
-        PlayTone(400f, 0.6f);
+        PlayClip(caughtSound, 400f, 0.6f);
     }
 
     public void PlayWinSound()
     {
-        PlayTone(900f, 0.25f);
+        PlayClip(winSound, 900f, 0.25f);
     }
 
     public void PlayPossessSound()
     {
-        PlayTone(550f, 0.3f);
+        PlayClip(possessSound, 550f, 0.3f);
     }
 
     public void PlayWarningSound()
     {
-        PlayTone(1000f, 0.12f);
+        PlayClip(warningSound, 1000f, 0.12f);
     }
 
     public void PlayHideEnterSound()
     {
-        PlayTone(280f, 0.25f);
+        PlayClip(hideEnterSound, 280f, 0.25f);
     }
 
     public void PlayHideExitSound()
     {
-        PlayTone(520f, 0.18f);
+        PlayClip(hideExitSound, 520f, 0.18f);
     }
 
-    // Creates a simple sound tone at runtime.
+    public void PlayInvestigatorAlertSound()
+    {
+        PlayClip(investigatorAlertSound, 800f, 0.2f);
+    }
+
+    private void PlayClip(AudioClip clip, float backupFrequency, float backupDuration)
+    {
+        if (clip != null)
+        {
+            audioSource.PlayOneShot(clip);
+        }
+        else
+        {
+            PlayTone(backupFrequency, backupDuration);
+        }
+    }
+
+    // Backup tone used only if an audio file is missing.
     private void PlayTone(float frequency, float duration)
     {
         int sampleRate = 44100;

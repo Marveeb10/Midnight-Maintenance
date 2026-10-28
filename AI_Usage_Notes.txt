@@ -1,0 +1,9 @@
+AI Usage Notes
+
+I used AI as a learning and development assistant while creating Midnight Maintenance.
+
+I used AI to help explain Unity features, I also used AI to help brainstorm the haunted mansion art style and decide how the ghost, investigators, ectoplasm, furniture, lamp, and exit door should look.
+
+I chose and arranged the final art and sound assets in Unity myself. I also tested the game and made sure the controls, sounds, gameplay, and win and restart systems worked correctly.
+
+I can explain the code and gameplay systems used in the project.

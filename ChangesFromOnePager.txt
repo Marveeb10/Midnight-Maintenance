@@ -6,18 +6,26 @@ My original plan was to make three connected rooms. I changed it to one room so 
 
 The player controls a ghost janitor using WASD or the arrow keys. The goal is to clean four ectoplasm stains before the timer reaches zero. The player moves close to an ectoplasm stain and holds E to clean it.
 
-The game has a 60-second timer. If the Ghost is caught or the timer reaches zero, the player can press R to restart the game.
+The game has a 60-second timer. If the Ghost is caught or time runs out, the player can press R to restart the game.
 
-There are two investigators who move around the room. If the Ghost gets too close, the investigators catch it. The Ghost can hide in two different hiding spots by pressing Space. The Ghost disappears while hiding and reappears when the player presses Space again. Each hiding spot uses the same entering and leaving sounds.
+There are two investigators who patrol the room. They start on opposite sides of the room and can chase the Ghost when it gets nearby. The investigators also turn to face the direction they are moving. I reduced their detection areas so the hitboxes are not too large.
 
-The Ghost can also possess the lamp by pressing F. The lamp distracts the investigators and makes them move toward it for a short time.
+The Ghost can hide in two different hiding spots by pressing Space. The Ghost disappears while hiding and reappears when the player presses Space again. Each hiding spot uses the same entering and leaving sounds.
+
+The Ghost can possess the lamp by pressing F. The lamp distracts the investigators and makes them move toward it for a short time. The lamp now has a visible yellow glow that turns on while it is possessed and turns off afterward.
+
+The player must hold E for two seconds to clean each ectoplasm stain. While cleaning, the ectoplasm shrinks and rotates to show the cleaning progress.
 
 After all four ectoplasm stains are cleaned, the exit door unlocks. The player must reach the golden exit door to win. When the Ghost reaches the exit, it disappears and the message “Employee of the Month!” appears.
 
-I added a HUD that shows the title, cleaning progress, timer, and controls. I also added realistic sound effects for the game. The cleaning sound uses a broom-sweeping sound. Hiding uses a closet creak when entering and a door-latch sound when leaving. Possessing the lamp uses a light-switch sound. I also added a warning alarm during the last 10 seconds, an alert sound for the investigators, a scary sound when the Ghost is caught, and a victory chime when the player wins. I did not add background music so the gameplay sounds are easier to hear.
+I added a mission screen before the game starts. It explains the objective and controls. The game also uses a dark panel behind the message so the instructions are easier to read.
+
+I added centered messages for when the Ghost is caught, when time runs out, and when the player wins. The game pauses when one of these messages appears so the player understands what happened.
+
+I added a HUD that shows the title, cleaning progress, and timer. I also added realistic sound effects for cleaning, getting caught, possessing the lamp, winning, hiding, leaving a hiding spot, and the timer warning. I did not add background music so the gameplay sounds are easier to hear.
 
 I improved the art by adding a ghost janitor, two different investigators, glowing ectoplasm, a golden exit door, two different hiding spots, and a haunted lamp. I also added dark wood floors and stone walls to make the room look like a haunted mansion.
 
-Some parts of my original plan were simplified. I did not make three rooms, animated characters, or advanced vision cones. Instead, I used one room, simple patrol movement, and detection areas. I also used fixed ectoplasm locations instead of random locations so the level would be easier to test.
+Some parts of my original plan were simplified. I did not make three rooms, fully animated characters, or advanced vision cones. Instead, I used one room, simple patrol movement, chase behavior, and detection areas. I also used fixed ectoplasm locations instead of random locations so the level would be easier to test.
 
 The final game still includes the main ideas from my original plan: cleaning, hiding, possessing objects, avoiding investigators, using a timer, and escaping through the exit.

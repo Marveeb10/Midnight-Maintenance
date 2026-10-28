@@ -6,9 +6,11 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
 
-    // UI text references assigned in the Inspector.
+    // HUD references assigned in the Inspector.
     public TextMeshProUGUI progressText;
     public TextMeshProUGUI timerText;
+    public TextMeshProUGUI messageText;
+    public GameObject missionPanel;
 
     // The player has 60 seconds to complete the room.
     public float timeRemaining = 60f;
@@ -20,17 +22,42 @@ public class GameManager : MonoBehaviour
     private int total = 4;
     private bool gameFinished = false;
     private bool warningPlayed = false;
+    private bool gameStarted = false;
 
     void Awake()
     {
-        // Allow other scripts to communicate with this manager.
         instance = this;
+
+        // Make sure the game is not paused after restarting.
+        Time.timeScale = 1f;
     }
 
     void Start()
     {
         progressText.text = "Cleaned: 0 / 4";
         timerText.text = "Time: 60";
+
+        // Show the dark panel and mission before the game starts.
+        if (missionPanel != null)
+        {
+            missionPanel.SetActive(true);
+        }
+
+        messageText.text =
+            "MISSION\n\n" +
+            "Clean all four ectoplasm stains, avoid the investigators,\n" +
+            "hide in the furniture when necessary, possess the lamp\n" +
+            "to create a distraction, and reach the golden exit door\n" +
+            "before time runs out.\n\n" +
+            "CONTROLS\n\n" +
+            "WASD / Arrow Keys - Move\n" +
+            "E - Clean\n" +
+            "Space - Hide\n" +
+            "F - Possess Lamp\n" +
+            "R - Restart\n\n" +
+            "Press any key to begin";
+
+        Time.timeScale = 0f;
     }
 
     void Update()
@@ -38,7 +65,28 @@ public class GameManager : MonoBehaviour
         // Press R to restart the current room.
         if (Input.GetKeyDown(KeyCode.R))
         {
+            Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            return;
+        }
+
+        // Wait for the player to read the mission.
+        if (!gameStarted)
+        {
+            if (Input.anyKeyDown)
+            {
+                gameStarted = true;
+                messageText.text = "";
+
+                if (missionPanel != null)
+                {
+                    missionPanel.SetActive(false);
+                }
+
+                Time.timeScale = 1f;
+            }
+
+            return;
         }
 
         // Stop the timer after winning or losing.
@@ -66,8 +114,12 @@ public class GameManager : MonoBehaviour
         {
             timeRemaining = 0;
             timerText.text = "Time: 0";
-            progressText.text = "Time's Up! Press R to Restart";
-            gameFinished = true;
+
+            ShowEndMessage(
+                "TIME'S UP!\n\n" +
+                "The mansion is still haunted.\n\n" +
+                "Press R to restart."
+            );
         }
     }
 
@@ -100,8 +152,12 @@ public class GameManager : MonoBehaviour
         }
 
         AudioManager.instance.PlayCaughtSound();
-        progressText.text = "Caught! Press R to Restart";
-        gameFinished = true;
+
+        ShowEndMessage(
+            "CAUGHT!\n\n" +
+            "The investigators found you.\n\n" +
+            "Press R to restart."
+        );
     }
 
     public void EscapeMansion()
@@ -118,8 +174,23 @@ public class GameManager : MonoBehaviour
                 ghost.SetActive(false);
             }
 
-            progressText.text = "Employee of the Month! You Win!";
-            gameFinished = true;
+            ShowEndMessage(
+                "EMPLOYEE OF THE MONTH!\n\n" +
+                "You cleaned the mansion and escaped!"
+            );
         }
+    }
+
+    private void ShowEndMessage(string message)
+    {
+        messageText.text = message;
+
+        if (missionPanel != null)
+        {
+            missionPanel.SetActive(true);
+        }
+
+        gameFinished = true;
+        Time.timeScale = 0f;
     }
 }

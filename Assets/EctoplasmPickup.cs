@@ -8,12 +8,33 @@ public class EctoplasmPickup : MonoBehaviour
     private float cleaningProgress = 0f;
     private bool ghostNearby = false;
 
+    private Vector3 originalScale;
+    private Quaternion originalRotation;
+
+    void Awake()
+    {
+        originalScale = transform.localScale;
+        originalRotation = transform.localRotation;
+    }
+
     void Update()
     {
         // Clean only while the Ghost is nearby and E is being held.
         if (ghostNearby && Input.GetKey(KeyCode.E))
         {
             cleaningProgress += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(cleaningProgress / cleaningTime);
+
+            // Make the ectoplasm shrink as it is cleaned.
+            transform.localScale = Vector3.Lerp(
+                originalScale,
+                originalScale * 0.25f,
+                progress
+            );
+
+            // Make the ectoplasm slowly rotate while cleaning.
+            transform.Rotate(0f, 0f, 180f * Time.deltaTime);
 
             // Finish cleaning after the required time.
             if (cleaningProgress >= cleaningTime)
@@ -25,8 +46,10 @@ public class EctoplasmPickup : MonoBehaviour
         }
         else
         {
-            // Reset progress if the player stops cleaning.
+            // Reset the animation if the player stops cleaning.
             cleaningProgress = 0f;
+            transform.localScale = originalScale;
+            transform.localRotation = originalRotation;
         }
     }
 
@@ -46,6 +69,8 @@ public class EctoplasmPickup : MonoBehaviour
         {
             ghostNearby = false;
             cleaningProgress = 0f;
+            transform.localScale = originalScale;
+            transform.localRotation = originalRotation;
         }
     }
 }

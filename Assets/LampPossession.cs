@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class LampPossession : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class LampPossession : MonoBehaviour
     // How long the Lamp distracts the Investigators.
     public float distractionDuration = 8f;
 
+    // Assign LampGlow in the Inspector.
+    public Light2D lampGlow;
+
     private bool ghostNearby = false;
     private float distractionTimer = 0f;
 
@@ -17,9 +21,16 @@ public class LampPossession : MonoBehaviour
 
     void Awake()
     {
-        // Remember the Lamp's normal color.
         lampRenderer = GetComponent<SpriteRenderer>();
         normalColor = lampRenderer.color;
+
+        // Make sure the lamp starts turned off.
+        distractionActive = false;
+
+        if (lampGlow != null)
+        {
+            lampGlow.enabled = false;
+        }
     }
 
     void Update()
@@ -27,13 +38,22 @@ public class LampPossession : MonoBehaviour
         // Press F near the Lamp to possess it.
         if (ghostNearby && Input.GetKeyDown(KeyCode.F))
         {
-            AudioManager.instance.PlayPossessSound();
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.PlayPossessSound();
+            }
 
             distractionActive = true;
             distractionPosition = transform.position;
             distractionTimer = distractionDuration;
 
-            // White shows that the Lamp is active.
+            // Turn the lamp glow on.
+            if (lampGlow != null)
+            {
+                lampGlow.enabled = true;
+            }
+
+            // Brighten the lamp sprite.
             lampRenderer.color = Color.white;
         }
 
@@ -42,9 +62,17 @@ public class LampPossession : MonoBehaviour
         {
             distractionTimer -= Time.deltaTime;
 
-            if (distractionTimer <= 0)
+            if (distractionTimer <= 0f)
             {
                 distractionActive = false;
+
+                // Turn the lamp glow off.
+                if (lampGlow != null)
+                {
+                    lampGlow.enabled = false;
+                }
+
+                // Return the lamp to its normal color.
                 lampRenderer.color = normalColor;
             }
         }
